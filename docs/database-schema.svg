@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<rect width="1200" height="720" fill="#ffffff"/>
+<text x="40" y="36" font-size="20" font-weight="bold" fill="#1f2933">LeagueMaster: ER-диаграмма базы данных (database/schema.sql)</text>
+
+<g stroke="#52606d" stroke-width="1.5" fill="none">
+<polyline points="280,122 340,122 340,102 400,102"/>
+<polyline points="820,122 760,122 760,126 700,126"/>
+<line x1="940" y1="158" x2="940" y2="230"/>
+<line x1="480" y1="258" x2="480" y2="400"/>
+<line x1="640" y1="258" x2="640" y2="400"/>
+<polyline points="740,442 800,442 800,472 860,472"/>
+</g>
+
+<g font-size="12" fill="#1f2933">
+<text x="286" y="116">1</text>
+<text x="380" y="96">N</text>
+<text x="806" y="116">1</text>
+<text x="706" y="120">N</text>
+<text x="948" y="172">1</text>
+<text x="948" y="224">N</text>
+<text x="486" y="272">1</text>
+<text x="486" y="394">N</text>
+<text x="646" y="272">1</text>
+<text x="646" y="394">N</text>
+<text x="746" y="436">1</text>
+<text x="836" y="466">0..1</text>
+</g>
+
+<g font-size="12" fill="#323f4b">
+<text x="40" y="190">competitions 1 — N competition_teams</text>
+<text x="40" y="206">Турнир имеет много регистраций команд.</text>
+<text x="496" y="300">FK_matches_home_participant</text>
+<text x="496" y="316">(competition_id, home_team_id)</text>
+<text x="496" y="332">→ competition_teams(competition_id, team_id)</text>
+<text x="656" y="352">FK_matches_away_participant</text>
+<text x="656" y="368">(competition_id, away_team_id)</text>
+<text x="656" y="384">→ competition_teams(competition_id, team_id)</text>
+<text x="760" y="418">matches 1 — 0..1 match_results</text>
+</g>
+
+<g>
+<rect x="40" y="80" width="240" height="78" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<rect x="40" y="80" width="240" height="30" fill="#2f6fb0"/>
+<text x="52" y="100" fill="#fff" font-weight="bold">competitions</text>
+<text x="52" y="127">PK</text><text x="92" y="127">id int IDENTITY</text>
+<text x="92" y="151">name nvarchar(200) NOT NULL</text>
+</g>
+
+<g>
+<rect x="820" y="80" width="240" height="78" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<rect x="820" y="80" width="240" height="30" fill="#2f6fb0"/>
+<text x="832" y="100" fill="#fff" font-weight="bold">teams</text>
+<text x="832" y="127">PK</text><text x="872" y="127">id int IDENTITY</text>
+<text x="872" y="151">name nvarchar(200) NOT NULL</text>
+</g>
+
+<g>
+<rect x="820" y="230" width="240" height="102" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<rect x="820" y="230" width="240" height="30" fill="#2f6fb0"/>
+<text x="832" y="250" fill="#fff" font-weight="bold">players</text>
+<text x="832" y="277">PK</text><text x="872" y="277">id int IDENTITY</text>
+<text x="832" y="301">FK</text><text x="872" y="301">team_id int NOT NULL → teams.id</text>
+<text x="872" y="325">name nvarchar(200) NOT NULL</text>
+</g>
+
+<g>
+<rect x="400" y="60" width="300" height="198" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/>
+<rect x="400" y="60" width="300" height="30" fill="#b7791f"/>
+<text x="412" y="80" fill="#fff" font-weight="bold">competition_teams (регистрация команд в турнире)</text>
+<text x="412" y="107">PK, FK</text><text x="472" y="107">competition_id int → competitions.id</text>
+<text x="412" y="131">PK, FK</text><text x="472" y="131">team_id int → teams.id</text>
+<text x="472" y="155">played int NOT NULL DEFAULT 0</text>
+<text x="472" y="179">wins int NOT NULL DEFAULT 0</text>
+<text x="472" y="203">draws int NOT NULL DEFAULT 0</text>
+<text x="472" y="227">losses int NOT NULL DEFAULT 0</text>
+<text x="472" y="251">points int NOT NULL DEFAULT 0</text>
+</g>
+
+<g>
+<rect x="400" y="400" width="340" height="150" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<rect x="400" y="400" width="340" height="30" fill="#2f6fb0"/>
+<text x="412" y="420" fill="#fff" font-weight="bold">matches</text>
+<text x="412" y="447">PK</text><text x="472" y="447">id int IDENTITY</text>
+<text x="412" y="471">FK</text><text x="472" y="471">competition_id int NOT NULL</text>
+<text x="412" y="495">FK</text><text x="472" y="495">home_team_id int NOT NULL</text>
+<text x="412" y="519">FK</text><text x="472" y="519">away_team_id int NOT NULL</text>
+<text x="472" y="543">scheduled_at datetime2(0) NOT NULL</text>
+</g>
+
+<g>
+<rect x="860" y="430" width="240" height="102" fill="#f5f7fa" stroke="#3e4c59" stroke-width="1.5"/>
+<rect x="860" y="430" width="240" height="30" fill="#2f6fb0"/>
+<text x="872" y="450" fill="#fff" font-weight="bold">match_results</text>
+<text x="872" y="477">PK, FK</text><text x="932" y="477">match_id int → matches.id</text>
+<text x="932" y="501">home_score int NOT NULL</text>
+<text x="932" y="525">away_score int NOT NULL</text>
+</g>
+
+<g font-size="12" fill="#1f2933">
+<rect x="40" y="590" width="1060" height="100" fill="#f0f4f8" stroke="#bcccdc"/>
+<text x="52" y="610" font-weight="bold">Ограничения</text>
+<text x="52" y="630">competition_teams: PK (competition_id, team_id); CHECK: показатели неотрицательны, played = wins + draws + losses, points = wins * 3 + draws.</text>
+<text x="52" y="648">matches: CHECK home_team_id &lt;&gt; away_team_id (команда не играет сама с собой); обе пары (competition_id, team_id) ссылаются на участников того же турнира.</text>
+<text x="52" y="666">match_results: PK = FK match_id (не более одного результата на матч, результат необязателен); CHECK home_score &gt;= 0 AND away_score &gt;= 0.</text>
+<text x="52" y="684">competitions, teams, players: CHECK на непустое название. PK — первичный ключ, FK — внешний ключ, N — много, 0..1 — ноль или один.</text>
+</g>
+</svg>
