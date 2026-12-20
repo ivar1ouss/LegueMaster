@@ -29,6 +29,13 @@ public sealed class ConnectionStringProvider
 
     public SqlConnection CreateConnection()
     {
-        return new SqlConnection(_connectionString);
+        try
+        {
+            return new SqlConnection(_connectionString);
+        }
+        catch (ArgumentException)
+        {
+            throw new DataAccessException($"В переменной {VariableName} задана некорректная строка подключения к SQL Server.");
+        }
     }
 }
