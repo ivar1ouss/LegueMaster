@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>LeagueMaster.App</RootNamespace>
+    <AssemblyName>LeagueMaster</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LeagueMaster.Core\LeagueMaster.Core.csproj" />
+    <ProjectReference Include="..\LeagueMaster.Data\LeagueMaster.Data.csproj" />
+  </ItemGroup>
+
+</Project>

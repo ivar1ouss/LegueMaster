@@ -1,0 +1,1 @@
+LEAGUEMASTER_CONNECTION=Server=localhost;Database=LeagueMaster;Integrated Security=True;TrustServerCertificate=True;Encrypt=False

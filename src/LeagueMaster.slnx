@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LeagueMaster.App/LeagueMaster.App.csproj" />
+  <Project Path="LeagueMaster.Core/LeagueMaster.Core.csproj" />
+  <Project Path="LeagueMaster.Data/LeagueMaster.Data.csproj" />
+</Solution>
